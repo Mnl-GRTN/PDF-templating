@@ -35,9 +35,8 @@ docker run --rm -v "${PWD}:/app" pdf-templating python src/main.py render --temp
 
 **Example 2: Customer Monthly Report (with Charts)**
 ```bash
-docker run --rm -v "${PWD}:/app" pdf-templating python src/main.py render --template customer_report --data report_data.json --output output/customer_report.pdf
+docker run --rm -v ${PWD}:/app pdf-templating python src/main.py render --template customer_report --data report_data.json --output output/customer_report.pdf
 ```
-*(On Windows Command Prompt, replace `${PWD}` with `%cd%`)*
 
 ### 3. CLI Arguments
 

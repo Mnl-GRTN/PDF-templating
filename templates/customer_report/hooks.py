@@ -17,7 +17,6 @@ def pre_render(data, template_dir):
         
         fig = go.Figure(data=[go.Bar(x=months, y=counts, marker_color='#2E86C1')])
         fig.update_layout(
-            title="Threats Blocked over Time",
             xaxis_title="Month",
             yaxis_title="Count",
             template="plotly_white"
@@ -33,7 +32,6 @@ def pre_render(data, template_dir):
         
         fig = go.Figure(data=[go.Pie(labels=labels, values=values, hole=.3)])
         fig.update_layout(
-            title="Attack Vector Distribution",
             template="plotly_white"
         )
         fig.write_image(str(assets_dir / "vectors_chart.svg"))

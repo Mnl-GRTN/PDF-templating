@@ -1,33 +1,26 @@
 #let data = json("/typst_data.json")
+#let accent-color = rgb("#007BFF")
 
-= Executive Summary
-
-This report provides an overview of the security posture for *#data.customer_name* for the period ending *#data.report_date*.
-
-== Key Metrics
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 20pt,
-  rect(width: 100%, fill: luma(240), inset: 10pt, radius: 5pt)[
-    #align(center)[
-      *Total Threats Blocked* \
-      #text(size: 20pt, weight: "bold")[#data.summary.total_threats]
-    ]
-  ],
-  rect(width: 100%, fill: luma(240), inset: 10pt, radius: 5pt)[
-    #align(center)[
-      *Active Incidents* \
-      #text(size: 20pt, weight: "bold", fill: red)[#data.summary.active_incidents]
-    ]
-  ],
-)
+= Executive Security Summary
+High-level overview of security performance and incident response.
 
 #v(1cm)
 
-== Threat Landscape
-The following chart illustrates the trend of blocked threats over the last few months.
+// Minimalist KPIs
+#grid(
+  columns: (1fr, 1fr),
+  align(center)[
+    #text(size: 42pt, weight: "black", fill: accent-color)[#data.summary.total_threats] \
+    #text(size: 9pt, weight: "bold", fill: gray, tracking: 1pt)[THREATS MITIGATED]
+  ],
+  align(center)[
+    #text(size: 42pt, weight: "black", fill: red)[#data.summary.active_incidents] \
+    #text(size: 9pt, weight: "bold", fill: gray, tracking: 1pt)[CRITICAL INCIDENTS]
+  ],
+)
 
-#align(center)[
-  #image("assets/threats_chart.svg", width: 80%)
-]
+#v(2cm)
+
+= Monthly Threat Landscape
+#v(0.2cm)
+#image("assets/threats_chart.svg", width: 100%)

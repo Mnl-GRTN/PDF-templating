@@ -1,35 +1,26 @@
 #let data = json("/typst_data.json")
+#let accent-color = rgb("#007BFF")
 
-= Detailed Analysis
+= Detailed Incident Analysis
 
 == Attack Vector Distribution
-Analysis of the attack vectors observed this month:
-
 #align(center)[
-  #image("assets/vectors_chart.svg", width: 80%)
+  #image("assets/vectors_chart.svg", width: 100%)
 ]
 
 #v(1cm)
 
-== Top Incidents
-
+== Critical Incidents Register
 #table(
-  columns: (auto, 1fr, auto),
-  inset: 10pt,
-  table.header([*ID*], [*Description*], [*Severity*]),
+  columns: (auto, 1fr),
+  stroke: (x, y) => if y == 0 { (bottom: 1pt + black) } else { (bottom: 0.5pt + gray.lighten(40%)) },
+  inset: 12pt,
+  table.header(text(size: 10pt, weight: "bold")[ID], text(size: 10pt, weight: "bold")[Description]),
   ..data
     .incidents
     .map(inc => (
-      inc.id,
-      inc.description,
-      if inc.severity == "High" { text(fill: red)[High] } else { text(fill: orange)[Medium] },
+      text(weight: "bold", size: 10pt)[#inc.id],
+      text(size: 10pt)[#inc.description],
     ))
     .flatten(),
 )
-
-#v(2fr)
-
-#line(length: 100%)
-#align(center)[
-  _Confidential - For Internal Use Only_
-]

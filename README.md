@@ -28,11 +28,16 @@ To render the `soc_course` template with the provided `test_data.json`:
 
 **Using Docker (Linux/Mac/Windows PowerShell):**
 
+**Example 1: SOC Course Certificate**
 ```bash
 docker run --rm -v "${PWD}:/app" pdf-templating python src/main.py render --template soc_course --data test_data.json --output output/course_certificate.pdf
 ```
 
-*Note: On Windows Command Prompt, replace `${PWD}` with `%cd%`.*
+**Example 2: Customer Monthly Report (with Charts)**
+```bash
+docker run --rm -v "${PWD}:/app" pdf-templating python src/main.py render --template customer_report --data report_data.json --output output/customer_report.pdf
+```
+*(On Windows Command Prompt, replace `${PWD}` with `%cd%`)*
 
 ### 3. CLI Arguments
 

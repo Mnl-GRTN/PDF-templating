@@ -1,0 +1,61 @@
+{
+    "customer_name": "REPORTOLY Corp",
+    "report_date": "February 2026",
+    "summary": {
+        "total_threats": 12450,
+        "active_incidents": 3
+    },
+    "threats": [
+        {
+            "month": "Nov",
+            "count": 3500
+        },
+        {
+            "month": "Dec",
+            "count": 4200
+        },
+        {
+            "month": "Jan",
+            "count": 3800
+        },
+        {
+            "month": "Feb",
+            "count": 4500
+        }
+    ],
+    "vectors": [
+        {
+            "name": "Phishing",
+            "percentage": 45
+        },
+        {
+            "name": "Malware",
+            "percentage": 30
+        },
+        {
+            "name": "DDoS",
+            "percentage": 15
+        },
+        {
+            "name": "Insider",
+            "percentage": 10
+        }
+    ],
+    "incidents": [
+        {
+            "id": "CORP-001",
+            "description": "Suspicious login attempt from unknown IP",
+            "severity": "High"
+        },
+        {
+            "id": "CORP-002",
+            "description": "Malware detected on workstation WS-04",
+            "severity": "Medium"
+        },
+        {
+            "id": "CORP-003",
+            "description": "Data exfiltration attempt blocked",
+            "severity": "High"
+        }
+    ]
+}

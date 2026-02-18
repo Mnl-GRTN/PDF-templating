@@ -1,9 +1,9 @@
 import argparse
 import json
 import subprocess
-import os
-import shutil
 from pathlib import Path
+import importlib.util
+import sys
 
 def load_data(data_path):
     if not data_path:
@@ -26,6 +26,21 @@ def render_template(template_name, data, output_file):
     temp_data_file = Path("typst_data.json")
     with open(temp_data_file, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
+
+    # Hook System: Check for hooks.py in the template directory to render charts
+    hooks_file = template_dir / "hooks.py"
+    if hooks_file.exists():
+        print(f"Found hooks file: {hooks_file}")
+        
+        spec = importlib.util.spec_from_file_location("hooks", hooks_file) # Find the hook file and import it as a module
+        hooks_module = importlib.util.module_from_spec(spec) # Create a module from the spec
+        sys.modules["hooks"] = hooks_module # Add the module to sys.modules
+        spec.loader.exec_module(hooks_module) # Execute the module
+        
+        if hasattr(hooks_module, "pre_render"):
+            print("Executing pre_render hook...")
+            # We pass the data and the template directory so the hook can save files there.
+            hooks_module.pre_render(data, template_dir)
 
     try:
         # Construct Typst command

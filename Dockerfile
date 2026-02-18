@@ -17,8 +17,8 @@ RUN wget -O typst.tar.xz https://github.com/typst/typst/releases/download/v${TYP
 WORKDIR /app
 
 # If dependencies are needed
-# COPY requirements.txt
-# RUN pip install -r requirements.txt
+# COPY requirements.txt .
+RUN pip install plotly kaleido==0.2.1 pandas
 
 # Copy source code
 COPY src/ src/

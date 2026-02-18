@@ -1,0 +1,30 @@
+{
+    "course_name": "SOC Analyst Level 1",
+    "student_name": "Lysandre",
+    "date": "2026-02-14",
+    "instructor": "Mr. Undertaker",
+    "responsibilities": [
+        "Monitor security alerts",
+        "Analyze potential threats",
+        "Incidence Response",
+        "Vulnerability Management"
+    ],
+    "modules": [
+        {
+            "name": "Network Fundamentals",
+            "completed": true
+        },
+        {
+            "name": "SIEM Architecture",
+            "completed": true
+        },
+        {
+            "name": "Phishing Analysis",
+            "completed": false
+        },
+        {
+            "name": "Malware Analysis",
+            "completed": true
+        }
+    ]
+}
